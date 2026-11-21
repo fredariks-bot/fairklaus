@@ -37,8 +37,11 @@ struct Sidechain
 	static constexpr double R_IN   = 600.0;
 	static constexpr double R_TERM = 1360.0;
 	static constexpr double R_LOAD = 152e3;
-	static constexpr double PHI_DC = 0.1;      // interne DC-Schwelle (Paper Fig. 11)
-	static constexpr double AV     = 8.4;      // Stufen 2/3 (Paper Abschnitt 5)
+	static constexpr double PHI_DC = 0.0;      // interne DC-Schwelle (Paper Fig. 11, Schraube 0..1)
+	// Paper Abschnitt 5: AV = 8.4. Wir kalibrieren hoeher (100), damit die
+	// Feedback-Schleife bei voller Aussteuerung echte Limiter-Tiefe erreicht
+	// (Vsc hoch genug fuer harten Cutoff der 6386 -> bis ~24 dB GR statt ~10 dB).
+	static constexpr double AV     = 100.0;    // Stufen 2/3 (Paper Abschnitt 5, kalibriert)
 	static constexpr double CLIP   = 100.0;    // Gl. 11
 	static constexpr double VD     = 0.3;      // Germanium-Diodenflußspannung
 	static constexpr double LAMBDA = 10.0;     // Formparameter Gl. 12
